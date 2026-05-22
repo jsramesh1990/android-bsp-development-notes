@@ -49,35 +49,35 @@
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│                           ANDROID BSP STACK                                  │
+│                           ANDROID BSP STACK                                 │
 ├─────────────────────────────────────────────────────────────────────────────┤
 │  ┌───────────────────────────────────────────────────────────────────────┐  │
 │  │                    Android Framework (AOSP)                           │  │
 │  │  Apps | System Services | Java API | Native Services                  │  │
 │  └───────────────────────────────────────────────────────────────────────┘  │
-│                                    │                                         │
-│                                    ▼                                         │
+│                                    │                                        │
+│                                    ▼                                        │
 │  ┌───────────────────────────────────────────────────────────────────────┐  │
 │  │                         HIDL / AIDL HAL                               │  │
-│  │  Camera HAL | Audio HAL | GPS HAL | Sensors HAL | WiFi HAL          │  │
+│  │  Camera HAL | Audio HAL | GPS HAL | Sensors HAL | WiFi HAL            │  │
 │  └───────────────────────────────────────────────────────────────────────┘  │
-│                                    │                                         │
-│                                    ▼                                         │
+│                                    │                                        │
+│                                    ▼                                        │
 │  ┌───────────────────────────────────────────────────────────────────────┐  │
 │  │                    Linux Kernel + Drivers                             │  │
-│  │  Display | Input | USB | I2C | SPI | GPIO | DMA                      │  │
+│  │  Display | Input | USB | I2C | SPI | GPIO | DMA                       │  │
 │  └───────────────────────────────────────────────────────────────────────┘  │
-│                                    │                                         │
-│                                    ▼                                         │
+│                                    │                                        │
+│                                    ▼                                        │
 │  ┌───────────────────────────────────────────────────────────────────────┐  │
 │  │                         Bootloader                                    │  │
-│  │  U-Boot | Lk | ABL | Little Kernel                                   │  │
+│  │  U-Boot | Lk | ABL | Little Kernel                                    │  │
 │  └───────────────────────────────────────────────────────────────────────┘  │
-│                                    │                                         │
-│                                    ▼                                         │
+│                                    │                                        │
+│                                    ▼                                        │
 │  ┌───────────────────────────────────────────────────────────────────────┐  │
 │  │                          Hardware                                     │  │
-│  │  SoC | RAM | Storage | Display | Camera | Sensors                    │  │
+│  │  SoC | RAM | Storage | Display | Camera | Sensors                     │  │
 │  └───────────────────────────────────────────────────────────────────────┘  │
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
@@ -90,23 +90,23 @@
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                    WITHOUT BSP                                   │
+│                    WITHOUT BSP                                  │
 ├─────────────────────────────────────────────────────────────────┤
-│  Android Framework                                               │
-│         │                                                        │
-│         ▼                                                        │
+│  Android Framework                                              │
+│         │                                                       │
+│         ▼                                                       │
 │  "I need to read from sensor"                                   │
-│         │                                                        │
-│         ▼                                                        │
+│         │                                                       │
+│         ▼                                                       │
 │  ??? How to talk to I2C? ???                                    │
-│         │                                                        │
-│         ▼                                                        │
+│         │                                                       │
+│         ▼                                                       │
 │  Code for EVERY hardware variation!                             │
-│         │                                                        │
-│         ▼                                                        │
-│  Result: 10,000+ device-specific ifdefs in framework           │
-│         │                                                        │
-│         ▼                                                        │
+│         │                                                       │
+│         ▼                                                       │
+│  Result: 10,000+ device-specific ifdefs in framework            │
+│         │                                                       │
+│         ▼                                                       │
 │  "This is impossible to maintain!" 😱                           │
 └─────────────────────────────────────────────────────────────────┘
 ```
@@ -115,23 +115,23 @@
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                    WITH BSP                                      │
+│                    WITH BSP                                     │
 ├─────────────────────────────────────────────────────────────────┤
-│  Android Framework (100% generic, no hardware dependencies)    │
-│         │                                                        │
-│         ▼                                                        │
-│  HAL Interface (Camera, Audio, Sensors - standardized)         │
-│         │                                                        │
-│         ▼                                                        │
-│  Vendor HAL Implementation (Device-specific, isolated)         │
-│         │                                                        │
-│         ▼                                                        │
-│  Kernel Drivers (Standard Linux interface)                     │
-│         │                                                        │
-│         ▼                                                        │
+│  Android Framework (100% generic, no hardware dependencies)     │
+│         │                                                       │
+│         ▼                                                       │
+│  HAL Interface (Camera, Audio, Sensors - standardized)          │
+│         │                                                       │
+│         ▼                                                       │
+│  Vendor HAL Implementation (Device-specific, isolated)          │
+│         │                                                       │
+│         ▼                                                       │
+│  Kernel Drivers (Standard Linux interface)                      │
+│         │                                                       │
+│         ▼                                                       │
 │  Hardware                                                       │
 │                                                                 │
-│  Result: One framework supports ALL devices! 🎉                │
+│  Result: One framework supports ALL devices! 🎉                 │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
@@ -156,33 +156,33 @@
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                      PROJECT TREBLE ARCHITECTURE                            │
 ├─────────────────────────────────────────────────────────────────────────────┤
-│                                                                              │
+│                                                                             │
 │  ┌────────────────────────────────────────────────────────────────────┐     │
-│  │                    SYSTEM IMAGE (Google/ODM)                        │     │
-│  │  Android Framework | System Services | Java Libraries             │     │
-│  │  Can be updated independently via OTA                             │     │
+│  │                    SYSTEM IMAGE (Google/ODM)                       │     │
+│  │  Android Framework | System Services | Java Libraries              │     │
+│  │  Can be updated independently via OTA                              │     │
 │  └────────────────────────────┬───────────────────────────────────────┘     │
 │                               │                                             │
-│                               │ HIDL/AIDL Interface                        │
-│                               │ (Stable ABI boundary)                      │
+│                               │ HIDL/AIDL Interface                         │
+│                               │ (Stable ABI boundary)                       │
 │                               ▼                                             │
 │  ┌────────────────────────────────────────────────────────────────────┐     │
-│  │                    VENDOR IMAGE (SoC Vendor)                        │     │
-│  │  HAL Implementations | Kernel Modules | Firmware | Config         │     │
+│  │                    VENDOR IMAGE (SoC Vendor)                       │     │
+│  │  HAL Implementations | Kernel Modules | Firmware | Config          │     │
 │  │  Stable across Android version upgrades                            │     │
 │  └────────────────────────────────────────────────────────────────────┘     │
 │                               │                                             │
-│                               │ Standard Linux Kernel API                  │
+│                               │ Standard Linux Kernel API                   │
 │                               ▼                                             │
 │  ┌────────────────────────────────────────────────────────────────────┐     │
-│  │                        KERNEL                                        │     │
-│  │  Device Drivers (Display, Audio, Camera, Sensors)                 │     │
+│  │                        KERNEL                                      │     │
+│  │  Device Drivers (Display, Audio, Camera, Sensors)                  │     │
 │  └────────────────────────────────────────────────────────────────────┘     │
 │                               │                                             │
 │                               │ Hardware Register Access                    │
 │                               ▼                                             │
 │  ┌────────────────────────────────────────────────────────────────────┐     │
-│  │                        HARDWARE                                      │     │
+│  │                        HARDWARE                                    │     │
 │  │  SoC | Memory | Storage | Peripherals                              │     │
 │  └────────────────────────────────────────────────────────────────────┘     │
 └─────────────────────────────────────────────────────────────────────────────┘
@@ -192,7 +192,7 @@
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                    PARTITION LAYOUT                              │
+│                    PARTITION LAYOUT                             │
 ├─────────────────────────────────────────────────────────────────┤
 │  bootloader      - First stage bootloader                       │
 │  vbmeta          - Verified boot metadata                       │
@@ -200,8 +200,8 @@
 │  system          - Android framework (read-only)                │
 │  system_ext      - Extended system components                   │
 │  vendor          - Vendor HAL, kernel modules, firmware         │
-│  product         - Product-specific overlays                     │
-│  odm             - ODM customizations (optional)                 │
+│  product         - Product-specific overlays                    │
+│  odm             - ODM customizations (optional)                │
 │  userdata        - User apps and data                           │
 │  cache           - Temporary files                              │
 │  metadata        - Encryption metadata, rollback info           │
@@ -215,7 +215,7 @@
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────────────────────────┐
-│                              ANDROID BSP COMPLETE ARCHITECTURE                                    │
+│                              ANDROID BSP COMPLETE ARCHITECTURE                                  │
 └─────────────────────────────────────────────────────────────────────────────────────────────────┘
 
                                            ┌─────────────────────┐
@@ -270,17 +270,17 @@
                               └──────────────────┘  └──────────────────┘
 
 ┌─────────────────────────────────────────────────────────────────────────────────────────────────┐
-│                                    BOOT FLOW                                                     │
+│                                    BOOT FLOW                                                    │
 ├─────────────────────────────────────────────────────────────────────────────────────────────────┤
-│                                                                                                  │
-│  Power On → Boot ROM → Bootloader → Kernel → init (PID 1) → init.rc → Zygote → System Server   │
-│                │           │          │          │           │                                   │
-│                │           │          │          │           └─→ Start core services           │
-│                │           │          │          └─→ Parse init scripts                        │
-│                │           │          └─→ Load device tree, drivers                            │
+│                                                                                                 │
+│  Power On → Boot ROM → Bootloader → Kernel → init (PID 1) → init.rc → Zygote → System Server    │
+│                │           │          │          │           │                                  │
+│                │           │          │          │           └─→ Start core services            │
+│                │           │          │          └─→ Parse init scripts                         │
+│                │           │          └─→ Load device tree, drivers                             │
 │                │           └─→ Load kernel, dtb                                                 │
 │                └─→ Load bootloader from eMMC                                                    │
-│                                                                                                  │
+│                                                                                                 │
 └─────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -881,33 +881,33 @@ service wpa_supplicant /vendor/bin/hw/wpa_supplicant \
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────────────────────┐
-│                    COMPLETE BOOT FLOW - POWER ON TO ANDROID HOME                             │
+│                    COMPLETE BOOT FLOW - POWER ON TO ANDROID HOME                            │
 └─────────────────────────────────────────────────────────────────────────────────────────────┘
 
 Step 1: Power On (0ms - 10ms)
 ┌─────────────────────────────────────────────────────────────────────────────────────────────┐
-│  CPU Reset Vector → Boot ROM (Mask ROM)                                                      │
-│  • Set initial stack pointer                                                                 │
-│  • Configure PLLs (clock generation)                                                         │
-│  • Initialize SRAM (1-4KB)                                                                   │
-│  • Load SPL from eMMC/NAND/UART                                                              │
+│  CPU Reset Vector → Boot ROM (Mask ROM)                                                     │
+│  • Set initial stack pointer                                                                │
+│  • Configure PLLs (clock generation)                                                        │
+│  • Initialize SRAM (1-4KB)                                                                  │
+│  • Load SPL from eMMC/NAND/UART                                                             │
 └─────────────────────────────────────────────────────────────────────────────────────────────┘
                                           │
                                           ▼
 Step 2: First Stage Bootloader (10ms - 50ms)
 ┌─────────────────────────────────────────────────────────────────────────────────────────────┐
-│  SPL (Secondary Program Loader)                                                              │
+│  SPL (Secondary Program Loader)                                                             │
 │  • Initialize DDR controller (critical timing!)                                             │
-│  • Configure memory map                                                                      │
+│  • Configure memory map                                                                     │
 │  • Load U-Boot/LK from storage to DDR                                                       │
 └─────────────────────────────────────────────────────────────────────────────────────────────┘
                                           │
                                           ▼
 Step 3: Second Stage Bootloader (50ms - 200ms)
 ┌─────────────────────────────────────────────────────────────────────────────────────────────┐
-│  U-Boot / LK / ABL                                                                           │
+│  U-Boot / LK / ABL                                                                          │
 │  • Initialize basic peripherals (UART, I2C, GPIO)                                           │
-│  • Parse partition table (GPT/MBR)                                                           │
+│  • Parse partition table (GPT/MBR)                                                          │
 │  • Load kernel (boot.img) from boot partition                                               │
 │  • Load device tree (dtb)                                                                   │
 │  • Set kernel command line (bootargs)                                                       │
@@ -917,13 +917,13 @@ Step 3: Second Stage Bootloader (50ms - 200ms)
                                           ▼
 Step 4: Kernel Boot (200ms - 800ms)
 ┌─────────────────────────────────────────────────────────────────────────────────────────────┐
-│  Linux Kernel                                                                                │
+│  Linux Kernel                                                                               │
 │  • Decompress kernel (Image.gz → Image)                                                     │
 │  • Setup page tables, enable MMU                                                            │
-│  • Start kernel_init thread                                                                  │
-│  • Parse device tree (populate platform devices)                                           │
+│  • Start kernel_init thread                                                                 │
+│  • Parse device tree (populate platform devices)                                            │
 │  • Initialize subsystems (irq, timer, clock, pinctrl, dma)                                  │
-│  • Probe devices (I2C, SPI, USB, MMC, Display)                                             │
+│  • Probe devices (I2C, SPI, USB, MMC, Display)                                              │
 │  • Mount root filesystem (ramdisk)                                                          │
 │  • Execute /init (PID 1)                                                                    │
 └─────────────────────────────────────────────────────────────────────────────────────────────┘
@@ -931,37 +931,37 @@ Step 4: Kernel Boot (200ms - 800ms)
                                           ▼
 Step 5: init & Zygote (800ms - 1500ms)
 ┌─────────────────────────────────────────────────────────────────────────────────────────────┐
-│  Android init Process                                                                        │
+│  Android init Process                                                                       │
 │  • Parse init.rc and *.rc files                                                             │
 │  • Start ueventd (hardware events)                                                          │
 │  • Start logd, servicemanager, hwservicemanager                                             │
-│  • Start vendor HAL services (camera, audio, sensors)                                      │
+│  • Start vendor HAL services (camera, audio, sensors)                                       │
 │  • Start Zygote (Dalvik VM preloader)                                                       │
-│      └─→ Preload classes and resources                                                     │
-│      └─→ Start system_server                                                               │
-│          └─→ PowerManager, ActivityManager, PackageManager                                 │
-│          └─→ DisplayManager, WindowManager, InputManager                                   │
+│      └─→ Preload classes and resources                                                      │
+│      └─→ Start system_server                                                                │
+│          └─→ PowerManager, ActivityManager, PackageManager                                  │
+│          └─→ DisplayManager, WindowManager, InputManager                                    │
 └─────────────────────────────────────────────────────────────────────────────────────────────┘
                                           │
                                           ▼
 Step 6: Android Framework (1500ms - 3000ms)
 ┌─────────────────────────────────────────────────────────────────────────────────────────────┐
-│  System Services & Launcher                                                                  │
-│  • PackageManager scans APKs (/system, /vendor, /product, /data)                           │
+│  System Services & Launcher                                                                 │
+│  • PackageManager scans APKs (/system, /vendor, /product, /data)                            │
 │  • ActivityManager launches home activity                                                   │
-│  • SurfaceFlinger initializes display                                                        │
-│  • WindowManager draws boot animation                                                        │
+│  • SurfaceFlinger initializes display                                                       │
+│  • WindowManager draws boot animation                                                       │
 │  • Launcher starts (default home app)                                                       │
-│                                                                                              │
+│                                                                                             │
 │  ┌─────────────────────────────────────────────────────────────────────────────────────┐    │
-│  │                          ANDROID HOME SCREEN                                          │    │
+│  │                          ANDROID HOME SCREEN                                        │    │
 │  │  ┌─────┐  ┌─────┐  ┌─────┐  ┌─────┐  ┌─────┐                                        │    │
 │  │  │  1  │  │  2  │  │  3  │  │  4  │  │  5  │                                        │    │
 │  │  └─────┘  └─────┘  └─────┘  └─────┘  └─────┘                                        │    │
-│  │                                                                                       │    │
-│  │  ┌───────────────────────────────────────────────────────────────────────────────┐    │    │
-│  │  │                         System Ready! 🚀                                        │    │    │
-│  │  └───────────────────────────────────────────────────────────────────────────────┘    │    │
+│  │                                                                                     │    │
+│  │  ┌───────────────────────────────────────────────────────────────────────────────┐  │    │
+│  │  │                         System Ready! 🚀                                      │  │    │
+│  │  └───────────────────────────────────────────────────────────────────────────────┘  │    │
 │  └─────────────────────────────────────────────────────────────────────────────────────┘    │
 └─────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
@@ -1477,15 +1477,15 @@ service = "android.hardware.sensors@2.1::ISensors/default-direct"
 ```
 ┌─────────────────────────────────────────────────────────────────┐
 │                                                                 │
-│   "BSP development: where 90% of your time is spent            │
-│    waiting for builds, and the other 10% is spent              │
+│   "BSP development: where 90% of your time is spent             │
+│    waiting for builds, and the other 10% is spent               │
 │    wondering why your device won't boot."                       │
 │                                                                 │
 │   "Device tree debugging is like playing chess                  │
 │    with a computer that doesn't tell you if you made            │
 │    the right move until 30 minutes later after a full build."   │
 │                                                                 │
-│   "The three stages of BSP development:                        │
+│   "The three stages of BSP development:                         │
 │    1. 'It boots!'                                               │
 │    2. 'Why won't it boot?'                                      │
 │    3. 'Why did it boot?'                                        │
