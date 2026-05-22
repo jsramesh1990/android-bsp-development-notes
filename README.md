@@ -1,4 +1,4 @@
-# Android BSP Development Notes 
+# Android BSP
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![Android Version](https://img.shields.io/badge/Android-14%20%7C%2013%20%7C%2012%20%7C%2011-green.svg)](https://source.android.com/)
